@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานที่ 1.1 - เรียกใช้ Public API</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+    button { padding: 0.6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+    #status { margin-top: 1rem; font-weight: bold; }
+    #result { background: #f4f4f4; padding: 1rem; border-radius: 6px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>ทดลองเรียกใช้ Public API (JSONPlaceholder)</h1>
+  <button id="btnFetch">ดึงข้อมูลจาก API</button>
+
+  <p id="status">Status Code: -</p>
+  <pre id="result">ยังไม่มีข้อมูล</pre>
+
+  <script>
+    // ขั้นตอนที่ 5: เปลี่ยน /users/1 เป็น /users/999 เพื่อทดสอบกรณีไม่พบข้อมูล
+    const API_URL = "https://jsonplaceholder.typicode.com/users/999";
+
+    const btn = document.getElementById("btnFetch");
+    const statusEl = document.getElementById("status");
+    const resultEl = document.getElementById("result");
+
+    btn.addEventListener("click", async () => {
+      try {
+        const response = await fetch(API_URL, { method: "GET" });
+
+        // แสดงรหัสสถานะ
+        statusEl.textContent = "Status Code: " + response.status;
+
+        // แปลงเป็น JavaScript Object
+        const data = await response.json();
+
+        // แสดง JSON แบบจัดย่อหน้า
+        resultEl.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        statusEl.textContent = "Status Code: เกิดข้อผิดพลาด";
+        resultEl.textContent = "Error: " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>
